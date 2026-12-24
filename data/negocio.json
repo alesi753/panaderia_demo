@@ -1,0 +1,15 @@
+{
+  "nombre": "Panadería La Espiga",
+  "frase": "Pan de masa madre y facturas recién horneadas, todos los días en el centro de Bahía Blanca.",
+  "direccion": "Zona centro, Bahía Blanca (dirección de ejemplo)",
+  "coordenadas": { "lat": -38.7183, "lon": -62.2663 },
+  "horarios": {
+    "lunes": [["07:00", "13:00"], ["16:30", "20:30"]],
+    "martes": [["07:00", "13:00"], ["16:30", "20:30"]],
+    "miercoles": [["07:00", "13:00"], ["16:30", "20:30"]],
+    "jueves": [["07:00", "13:00"], ["16:30", "20:30"]],
+    "viernes": [["07:00", "13:00"], ["16:30", "20:30"]],
+    "sabado": [["07:30", "13:30"], ["16:30", "20:30"]],
+    "domingo": [["08:00", "13:00"]]
+  }
+}

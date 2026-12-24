@@ -1,0 +1,14 @@
+[
+  { "nombre": "Pan de campo de masa madre", "descripcion": "Pieza de 800 g, corteza crocante.", "categoria": "Panes", "precio": 4200, "unidad": "unidad" },
+  { "nombre": "Baguette", "descripcion": "Horneada dos veces por día.", "categoria": "Panes", "precio": 1800, "unidad": "unidad" },
+  { "nombre": "Pan francés", "descripcion": "El clásico de la mesa.", "categoria": "Panes", "precio": 3200, "unidad": "kilo" },
+  { "nombre": "Pan integral con semillas", "descripcion": "Lino, girasol y sésamo.", "categoria": "Panes", "precio": 4600, "unidad": "kilo" },
+  { "nombre": "Medialunas de manteca", "descripcion": "Almibaradas.", "categoria": "Facturas", "precio": 9600, "unidad": "docena" },
+  { "nombre": "Facturas surtidas", "descripcion": "Vigilantes, bolas de fraile y sacramentos.", "categoria": "Facturas", "precio": 9000, "unidad": "docena" },
+  { "nombre": "Torta frita", "descripcion": "Ideal para los días de lluvia.", "categoria": "Facturas", "precio": 5400, "unidad": "docena" },
+  { "nombre": "Torta de ricota", "descripcion": "Para 8 porciones.", "categoria": "Tortas", "precio": 16500, "unidad": "unidad" },
+  { "nombre": "Pastafrola", "descripcion": "De membrillo o batata.", "categoria": "Tortas", "precio": 8500, "unidad": "unidad" },
+  { "nombre": "Chipá", "descripcion": "Con queso, tibio.", "categoria": "Salados", "precio": 14000, "unidad": "kilo" },
+  { "nombre": "Sándwiches de miga", "descripcion": "Jamón y queso o surtidos.", "categoria": "Salados", "precio": 15500, "unidad": "docena" },
+  { "nombre": "Prepizza", "descripcion": "Con salsa de tomate.", "categoria": "Salados", "precio": 2900, "unidad": "unidad" }
+]
