@@ -55,7 +55,7 @@ Con el remitente de prueba, Resend solo entrega a la dirección de tu propia cue
 
 1. Creá un repo vacío en GitHub (sin README) y subí esta carpeta, que ya trae el historial de commits:
    ```powershell
-   git remote add origin https://github.com/alesi753/panaderia-demo.git
+   git remote add origin https://github.com/alesi753/panaderia_demo.git
    git push -u origin main
    ```
 2. En Vercel: **Add New → Project** e importá el repo. Detecta Next.js solo.
