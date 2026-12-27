@@ -49,6 +49,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <p className="font-titulo text-2xl">{negocio.nombre}</p>
           <p className="mt-1">{negocio.direccion}</p>
           <CartelDemo className="mt-4 text-sm" />
+          <a href="https://youtu.be/VPqGmmFnzzA" target="_blank" rel="noopener noreferrer">Ver video de la demo</a>
         </footer>
       </body>
     </html>
