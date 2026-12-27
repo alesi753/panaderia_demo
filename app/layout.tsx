@@ -41,9 +41,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-AR" className={`${titulo.variable} ${texto.variable}`}>
       <body className="bg-miga font-sans text-corteza-900 antialiased">
-        <aside aria-label="Aviso de sitio de ejemplo" className="sticky top-0 z-20">
-          <CartelDemo className="bg-corteza-900 px-4 py-2 text-center text-sm text-miga" />
-        </aside>
         {children}
         <footer className="bg-corteza-900 px-4 py-10 text-center text-miga">
           <p className="font-titulo text-2xl">{negocio.nombre}</p>
