@@ -24,7 +24,7 @@ function CartelDemo({ className }: { className: string }) {
   const contacto = enlaceSeguro(process.env.NEXT_PUBLIC_CONTACT_URL);
   return (
     <p className={className}>
-      Sitio de ejemplo: el negocio es ficticio. Hecho por Alejo
+      La Espiga es un negocio de ejemplo · Diseño y desarrollo: Alejo Simos
       {contacto && (
         <>
           {" · "}
