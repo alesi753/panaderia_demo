@@ -5,8 +5,8 @@ Landing para un negocio de barrio **ficticio** de Bahía Blanca. Demo de portfol
 ## Qué hace
 
 - Botón "Pedir por WhatsApp" con mensaje ya escrito, también por producto.
-- Productos y precios desde `data/productos.json`, con filtro por categoría.
-- Cartel "Abierto ahora" / "Cerrado" calculado con la hora de Argentina.
+- Productos y precios desde `data/productos.json`, agrupados por categoría. Las fotos están en `public/fotos` y se asignan en `lib/fotos.ts`.
+- Cartel "Abierto" / "Cerrado" calculado con la hora de Argentina.
 - Mapa de OpenStreetMap, sin clave de API.
 - Formulario de pedidos validado con Zod (navegador y servidor), campo trampa contra bots, límite de envíos por IP y mail con Resend.
 - SEO: metadatos, imagen para compartir, datos de negocio local, sitemap y robots.

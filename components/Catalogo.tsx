@@ -1,55 +1,64 @@
-"use client";
-
-import { useState } from "react";
+import Image, { type StaticImageData } from "next/image";
 import type { Producto } from "@/lib/datos";
 import { enlaceWhatsApp } from "@/lib/sitio";
-import { IconoCategoria } from "@/components/Ilustraciones";
 
 const precio = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
 
-export function Catalogo({ productos }: { productos: Producto[] }) {
-  const categorias = ["Todos", ...new Set(productos.map((p) => p.categoria))];
-  const [activa, setActiva] = useState("Todos");
-  const visibles = activa === "Todos" ? productos : productos.filter((p) => p.categoria === activa);
+export interface Foto {
+  src: StaticImageData;
+  alt: string;
+}
+
+export function Catalogo({ productos, fotos }: { productos: Producto[]; fotos: Record<string, Foto> }) {
+  const categorias = [...new Set(productos.map((p) => p.categoria))];
 
   return (
-    <>
-      <div role="group" aria-label="Filtrar por categoría" className="mb-6 flex flex-wrap gap-2">
-        {categorias.map((c) => (
-          <button
-            key={c}
-            type="button"
-            aria-pressed={c === activa}
-            onClick={() => setActiva(c)}
-            className="min-h-11 rounded-full border border-corteza-700/30 bg-white px-5 font-semibold aria-pressed:bg-corteza-900 aria-pressed:text-miga"
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {visibles.map((p) => (
-          <li key={p.nombre} className="flex flex-col rounded-2xl bg-white p-5 shadow-sm">
-            <IconoCategoria categoria={p.categoria} />
-            <h3 className="mt-3 font-titulo text-xl">{p.nombre}</h3>
-            <p className="mt-1 grow text-corteza-700">{p.descripcion}</p>
-            <div className="mt-4 flex items-center justify-between gap-3">
-              <p>
-                <span className="text-xl font-bold">{precio.format(p.precio)}</span>
-                <span className="text-sm text-corteza-700"> / {p.unidad}</span>
-              </p>
-              <a
-                href={enlaceWhatsApp(`¡Hola! Quiero pedir: ${p.nombre}.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-full border border-corteza-700/30 px-4 font-semibold hover:bg-trigo-100"
-              >
-                Pedir<span className="sr-only"> {p.nombre} por WhatsApp</span>
-              </a>
+    <div className="grid gap-14">
+      {categorias.map((categoria) => {
+        const foto = fotos[categoria];
+        return (
+          <div key={categoria} className="grid gap-5 md:grid-cols-[2fr_3fr] md:gap-10">
+            <div>
+              <h3 className="mb-4 font-titulo text-5xl text-horno">{categoria}</h3>
+              {foto && (
+                <Image
+                  src={foto.src}
+                  alt={foto.alt}
+                  placeholder="blur"
+                  sizes="(min-width: 768px) 380px, 100vw"
+                  className="aspect-[3/2] w-full object-cover md:aspect-[4/3]"
+                />
+              )}
             </div>
-          </li>
-        ))}
-      </ul>
-    </>
+            <ul className="md:pt-16">
+              {productos
+                .filter((p) => p.categoria === categoria)
+                .map((p) => (
+                  <li key={p.nombre} className="border-b border-corteza/20 py-4 first:pt-0">
+                    <div className="flex items-baseline gap-2">
+                      <h4 className="text-lg font-semibold">{p.nombre}</h4>
+                      <span aria-hidden className="min-w-4 flex-1 border-b-2 border-dotted border-corteza/35" />
+                      <span className="text-lg font-bold tabular-nums">{precio.format(p.precio)}</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-4">
+                      <p className="text-corteza/80">
+                        {p.descripcion} <span className="whitespace-nowrap">Por {p.unidad}</span>
+                      </p>
+                      <a
+                        href={enlaceWhatsApp(`¡Hola! Quiero pedir: ${p.nombre}.`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 shrink-0 items-center font-bold text-green-800 underline underline-offset-4"
+                      >
+                        Pedir<span className="sr-only"> {p.nombre} por WhatsApp</span>
+                      </a>
+                    </div>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
   );
 }
