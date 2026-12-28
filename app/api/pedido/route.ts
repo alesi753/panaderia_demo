@@ -8,7 +8,9 @@ const permitir = crearLimitador({ maximo: 5, ventanaMs: 10 * 60 * 1000 });
 const responder = (status: number, cuerpo: object) => Response.json(cuerpo, { status });
 
 export async function POST(request: Request) {
-  if (!request.headers.get("content-type")?.includes("application/json")) {
+  // Solo el tipo exacto: así un sitio ajeno no puede enviar el formulario sin preflight de CORS.
+  const tipo = request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
+  if (tipo !== "application/json") {
     return responder(415, { error: "Formato no admitido." });
   }
 
