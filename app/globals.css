@@ -1,27 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  --color-miga: #fdf7ec;
-  --color-trigo-100: #f8e8c4;
-  --color-trigo-400: #e0a43a;
-  --color-corteza-700: #6b4a33;
-  --color-corteza-900: #35210f;
-  --font-titulo: var(--fuente-titulo), Georgia, serif;
+  --color-papel: #ffffff;
+  --color-horno: #4a2a17;
+  --color-horno-oscuro: #2b180d;
+  --color-kraft: #c9a172;
+  --color-corteza: #3a2214;
+  --color-rojo: #b8321f;
+  --font-titulo: var(--fuente-titulo), cursive;
   --font-sans: var(--fuente-texto), system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-horno);
+  outline-offset: 2px;
+}
+
+.sobre-horno :focus-visible {
+  outline-color: var(--color-papel);
+}
+
+/* El cartel se hamaca una sola vez al cargar, como cuando alguien abre la puerta. */
+.cartel {
+  transform-origin: 50% 0;
+  animation: hamaca 1.8s ease-out 0.2s both;
+}
+
+@keyframes hamaca {
+  0% { transform: rotate(7deg); }
+  30% { transform: rotate(-5deg); }
+  55% { transform: rotate(3deg); }
+  80% { transform: rotate(-1deg); }
+  100% { transform: rotate(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
-
-:focus-visible {
-  outline: 3px solid #1d4ed8;
-  outline-offset: 2px;
+  .cartel {
+    animation: none;
+  }
 }

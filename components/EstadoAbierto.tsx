@@ -14,19 +14,20 @@ export function EstadoAbierto({ horarios }: { horarios: Horarios }) {
     return () => clearInterval(id);
   }, [horarios]);
 
+  const color = !estado ? "text-corteza" : estado.abierto ? "text-green-800" : "text-rojo";
+
   return (
-    <p role="status" className="inline-flex min-h-10 flex-wrap items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-sm">
-      {estado ? (
-        <>
-          <span aria-hidden className={`size-2.5 rounded-full ${estado.abierto ? "bg-green-600" : "bg-red-600"}`} />
-          <strong className={estado.abierto ? "text-green-800" : "text-red-800"}>
-            {estado.abierto ? "Abierto ahora" : "Cerrado"}
-          </strong>
-          <span className="text-corteza-700">{estado.detalle}</span>
-        </>
-      ) : (
-        <span className="text-corteza-700">Consultando horario…</span>
-      )}
-    </p>
+    <div className="cartel w-40 sm:w-56">
+      <svg viewBox="0 0 100 30" aria-hidden className="block w-full stroke-corteza" fill="none" strokeWidth="1">
+        <path d="M14 30 50 3l36 27" />
+        <circle cx="50" cy="3" r="2" className="fill-corteza" />
+      </svg>
+      <div role="status" className={`border-4 border-current bg-papel px-3 py-3 text-center shadow-lg sm:py-4 ${color}`}>
+        <p className="font-titulo text-3xl sm:text-5xl">
+          {estado ? (estado.abierto ? "Abierto" : "Cerrado") : "Horario"}
+        </p>
+        <p className="mt-1 text-sm text-corteza sm:text-base">{estado ? estado.detalle : "Consultando…"}</p>
+      </div>
+    </div>
   );
 }

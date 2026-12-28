@@ -50,7 +50,7 @@ export function FormularioPedido() {
   }
 
   return (
-    <form onSubmit={enviar} noValidate className="grid gap-4 rounded-2xl bg-white p-6 shadow-sm">
+    <form onSubmit={enviar} noValidate className="grid gap-4 bg-papel p-5 sm:p-8">
       {CAMPOS.map((c) => {
         const Control = c.largo ? "textarea" : "input";
         const error = errores[c.id];
@@ -67,10 +67,10 @@ export function FormularioPedido() {
               {...(c.largo ? { rows: 3 } : { type: c.tipo })}
               aria-invalid={Boolean(error)}
               aria-describedby={error ? `campo-${c.id}-error` : undefined}
-              className="w-full rounded-xl border border-corteza-700/40 bg-white p-3 aria-[invalid=true]:border-red-700"
+              className="w-full border border-corteza/50 bg-papel p-3 aria-[invalid=true]:border-rojo"
             />
             {error && (
-              <p id={`campo-${c.id}-error`} className="mt-1 text-sm text-red-800">
+              <p id={`campo-${c.id}-error`} className="mt-1 text-sm text-rojo">
                 {error}
               </p>
             )}
@@ -86,11 +86,11 @@ export function FormularioPedido() {
       <button
         type="submit"
         disabled={envio.fase === "enviando"}
-        className="min-h-12 rounded-full bg-corteza-900 px-6 font-bold text-miga disabled:opacity-60"
+        className="min-h-12 bg-horno px-6 font-bold text-papel hover:bg-horno-oscuro disabled:opacity-60"
       >
         {envio.fase === "enviando" ? "Enviando…" : "Enviar pedido"}
       </button>
-      <p role="status" aria-live="polite" className={envio.fase === "error" ? "text-red-800" : "text-green-800"}>
+      <p role="status" aria-live="polite" className={envio.fase === "error" ? "text-rojo" : "text-green-800"}>
         {envio.fase === "exito" && "¡Listo! Recibimos tu pedido y te vamos a contactar."}
         {envio.fase === "error" && envio.mensaje}
       </p>
