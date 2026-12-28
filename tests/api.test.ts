@@ -50,6 +50,17 @@ describe("POST /api/pedido", () => {
     send.mockResolvedValue({ error: { message: "fallo" } });
     expect((await pedir(valido)).status).toBe(502);
   });
+  it("rechaza un Content-Type que solo menciona JSON en un parámetro", async () => {
+    const respuesta = await POST(
+      new Request("http://localhost/api/pedido", {
+        method: "POST",
+        headers: { "content-type": "text/plain; x=application/json", "x-real-ip": "10.9.9.9" },
+        body: JSON.stringify(valido),
+      }),
+    );
+    expect(respuesta.status).toBe(415);
+    expect(send).not.toHaveBeenCalled();
+  });
   it("limita los envíos repetidos desde una IP", async () => {
     for (let i = 0; i < 5; i++) expect((await pedir(valido, "1.2.3.4")).status).toBe(200);
     expect((await pedir(valido, "1.2.3.4")).status).toBe(429);
