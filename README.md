@@ -13,9 +13,11 @@ Landing para un negocio de barrio **ficticio** de Bahía Blanca. Demo de portfol
 
 Stack: Next.js (App Router), TypeScript, Tailwind CSS, Zod, Resend y Vitest.
 
-## Correrlo en Windows
+## Correrlo en tu máquina
 
-Necesitás Node.js 22.12 o más nuevo (LTS). En PowerShell, dentro de esta carpeta:
+Necesitás Node.js 22.12 o más nuevo (LTS). Los comandos van dentro de esta carpeta.
+
+Windows (PowerShell):
 
 ```powershell
 npm ci
@@ -24,11 +26,20 @@ notepad .env.local
 npm run dev
 ```
 
+Linux y macOS:
+
+```bash
+npm ci
+cp .env.example .env.local
+nano .env.local
+npm run dev
+```
+
 Abrí http://localhost:3000.
 
 Comprobaciones:
 
-```powershell
+```bash
 npm test
 npm run typecheck
 npm run build
